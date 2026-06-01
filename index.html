@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F.13 IA</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="src/f13_ia.png" alt="F.13 Logo" class="brand-logo">
+        <div>
+          <h1>F.13 IA</h1>
+          <p>Multi-sources Engine</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="nav-item active" data-target="searcher" id="btnSearcher" type="button">
+          <span class="nav-icon">🔍</span> Searcher
+        </button>
+        <button class="nav-item" data-target="profil" type="button">
+          <span class="nav-icon">👤</span> Profil
+        </button>
+        <button class="nav-item" data-target="avis" type="button">
+          <span class="nav-icon">💬</span> Avis
+        </button>
+        <button class="nav-item" data-target="tarifs" type="button">
+          <span class="nav-icon">👑</span> Tarifs
+        </button>
+        <button class="nav-item" data-target="reglements" type="button">
+          <span class="nav-icon">📜</span> Règlements
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="chat-list" id="chatList" style="display: none;"></div>
+        <button class="ghost" id="clearAll" type="button">Vider l’historique</button>
+        <div class="local-note">F.13 Engine Local v2.7</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="toggleSidebar" type="button" aria-label="Menu">☰</button>
+        <div>
+          <h2 id="chatTitle">F.13 IA - Recherche globale</h2>
+          <p id="chatSubtitle">Analyse et génération automatisée ultra-rapide.</p>
+        </div>
+        
+        <div class="topbar-controls">
+          <div class="model-pill">
+            <span class="status-dot"></span>
+            <span id="modelIndicator">mistral-nemo:local</span>
+          </div>
+          
+          <select id="modeSelector" class="topbar-select">
+            <option value="chat">💬 Chat</option>
+            <option value="code">💻 Code</option>
+            <option value="brainstorm">💡 Idées</option>
+            <option value="vision">👁️ Vision</option>
+          </select>
+
+          <select id="toneSelector" class="topbar-select">
+            <option value="balanced">⚖️ Équilibré</option>
+            <option value="creative">🎨 Créatif</option>
+            <option value="precise">🎯 Précis</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="content-section active" id="section-searcher">
+        <div class="messages" id="messages"></div>
+
+        <form class="composer" id="composer">
+          <div id="imagePreviewContainer" class="image-preview-container" style="display: none;">
+            <div class="preview-wrapper">
+              <img id="imagePreview" src="" alt="Aperçu exercice">
+              <button type="button" id="btnRemoveImage" class="btn-remove-image">✕</button>
+            </div>
+          </div>
+
+          <div class="criteria-container">
+            <div class="criteria-group">
+              <span class="group-title">⚡ RECHERCHE LIBRE (Ctrl+Entrée)</span>
+              <div class="input-field full-width input-textarea-wrapper">
+                <textarea id="prompt" rows="3" placeholder="Saisissez votre question ou décrivez l'exercice de l'image ici..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <div class="action-left">
+              <button class="btn-submit" type="submit">
+                <span>🚀</span> Lancer la recherche
+              </button>
+              
+              <label class="btn-upload" for="imageInput">
+                <span>📷</span> Ajouter une image / exercice
+              </label>
+              <input type="file" id="imageInput" accept="image/*" style="display: none;">
+            </div>
+            
+            <div class="wildcard-toggle">
+              <span class="toggle-label">Wildcard</span>
+              <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="content-section panel-view" id="section-profil">
+        <h3>👤 Profil & Identifiants F.13</h3>
+        <p class="section-desc">Configurez votre compte d'accès local pour indexer vos sessions.</p>
+        
+        <div class="profile-card">
+          <form id="profileForm">
+            <div class="input-field">
+              <label>Nom d'utilisateur</label>
+              <input type="text" id="usernameInput" placeholder="Ex: Agent_F13" required>
+            </div>
+            <div class="input-field" style="margin-top: 12px;">
+              <label>Mot de passe de session</label>
+              <input type="password" id="passwordInput" placeholder="••••••••" required>
+            </div>
+            <div class="input-field" style="margin-top: 12px;">
+              <label>Clé d'accès / Token d'identification</label>
+              <input type="password" id="tokenInput" placeholder="••••••••••••••••" value="local_bypass_secure_token">
+            </div>
+            <button class="btn-primary" type="submit" style="margin-top: 16px;">Enregistrer le profil</button>
+          </form>
+          <div class="profile-status" id="profileStatus"></div>
+        </div>
+      </section>
+
+      <section class="content-section panel-view" id="section-avis">
+        <h3>💬 Avis sur l'Intelligence Artificielle</h3>
+        <p class="section-desc">Laissez un retour d'expérience sur la précision du modèle mistral-nemo ou llava.</p>
+        
+        <div class="review-box">
+          <form id="reviewForm">
+            <div class="input-field">
+              <label>Note de performance (1 à 5 ⚡)</label>
+              <select id="reviewRating">
+                <option value="5">⚡⚡⚡⚡⚡ (Excellent)</option>
+                <option value="4">⚡⚡⚡⚡ (Très Bon)</option>
+                <option value="3">⚡⚡⚡ (Correct / Stable)</option>
+                <option value="2">⚡⚡ (Lent / Hallucinations)</option>
+                <option value="1">⚡ (Inexploitable)</option>
+              </select>
+            </div>
+            <div class="input-field" style="margin-top: 12px;">
+              <label>Commentaire de feedback</label>
+              <textarea id="reviewComment" rows="3" placeholder="Partagez vos impressions sur la lecture d'images ou de code..."></textarea>
+            </div>
+            <button class="btn-primary" type="submit" style="margin-top: 16px;">Publier l'avis</button>
+          </form>
+
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </section>
+
+      <section class="content-section panel-view" id="section-tarifs">
+        <h3>👑 Grille Tarifaire & Fonctionnalités Étendues</h3>
+        <p class="section-desc">Débloquez de nouvelles couches de données et des vitesses d'exécution supérieures.</p>
+        
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h4>F.13 Basic</h4>
+            <div class="price">0€ <span>/ à vie</span></div>
+            <ul>
+              <li>Génération de code limitée</li>
+              <li>Création d'images restreinte</li>
+              <li>Analyse locale hors-ligne standard</li>
+            </ul>
+            <button class="price-btn active" type="button">Actif</button>
+          </div>
+          
+          <div class="price-card premium">
+            <div class="badge-premium">Recommandé</div>
+            <h4>F.13 Advanced</h4>
+            <div class="price">9,99€ <span>/ mois</span></div>
+            <ul>
+              <li>Plus de scripts de code générés</li>
+              <li>Quota d'images élargi</li>
+              <li>Vitesse de traitement accrue</li>
+            </ul>
+            <button class="price-btn" type="button" data-price-id="price_1TcrGAHRoUBvgI1eegDZ27C4">Mettre à niveau</button>
+          </div>
+
+          <div class="price-card">
+            <h4>F.13 Ultimate</h4>
+            <div class="price">29,99€ <span>/ mois</span></div>
+            <ul>
+              <li>Génération de code illimitée</li>
+              <li>Création d'images au maximum</li>
+              <li>Accès prioritaire complet aux GPU</li>
+            </ul>
+            <button class="price-btn" type="button">S'abonner</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section panel-view" id="section-reglements">
+        <h3>📜 Règlements & Conditions d'Utilisation</h3>
+        <p class="section-desc">Cadre juridique obligatoire concernant l'exécution de requêtes locales et le scraping.</p>
+        
+        <div class="legal-box">
+          <h4>1. Responsabilité de l'opérateur</h4>
+          <p>L'utilisateur est seul et unique responsable des prompts et des fichiers images soumis au modèle local. F.13 IA ne stocke aucune donnée sur un serveur externe, préservant la confidentialité de l'hôte.</p>
+          
+          <h4>2. Utilisation du code et des exercices résolus</h4>
+          <p>Les résolutions d'exercices, scripts et documentations produits par le module expert sont fournis à titre éducatif et d'audit. Tout déploiement final reste sous la supervision de l'opérateur humain.</p>
+
+          <h4>3. Confidentialité locale & Traitement de calcul</h4>
+          <p>Toutes les requêtes d'analyse et de génération de jetons s'effectuent au sein de votre environnement sandbox local. Aucune donnée d'identification ou historique d'invite de commande ne quitte votre machine.</p>
+
+          <h4>4. Politique d'utilisation équitable (Fair Use)</h4>
+          <p>L'exécution intensive de scripts automatisés ou de requêtes en boucle sur vos serveurs locaux doit rester proportionnelle aux capacités de refroidissement de votre infrastructure matérielle.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
